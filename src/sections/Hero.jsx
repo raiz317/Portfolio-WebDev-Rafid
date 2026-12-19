@@ -1,0 +1,116 @@
+import { ArrowDown, ArrowRight, ArrowUpRight, MapPin } from "lucide-react";
+import { portfolio, copy } from "../data/portfolio.js";
+import { usePortfolio } from "../context/PortfolioContext.jsx";
+import { useTypewriter } from "../hooks/useTypewriter.js";
+import ImageWithFallback from "../components/ImageWithFallback.jsx";
+import Reveal from "../components/Reveal.jsx";
+
+const Github = ({ size = 24, className = "" }) => (
+  <svg
+    xmlns="http://w3.org"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+  >
+    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+    <path d="M9 18c-4.51 2-5-2-7-2" />
+  </svg>
+);
+
+export default function Hero() {
+  const { language } = usePortfolio();
+  const t = copy[language];
+  const data = portfolio.home;
+  const typedRole = useTypewriter(data.typewriterWords[language]);
+
+  return (
+    <section id="home" className="hero-section section-anchor">
+      <div className="hero-grid page-container">
+        <Reveal className="hero-copy">
+          {/* <div className="availability-pill">
+            <span className="availability-dot" />
+            {t.availability}
+          </div> */}
+          {/* <p className="hero-eyebrow">{t.heroEyebrow}</p> */}
+          <p className="hero-greeting">{t.greeting}</p>
+          <h1 className="hero-name">
+            Rafid Faiz <span>Putra.</span>
+          </h1>
+          <div className="hero-role-line" aria-live="polite">
+            <span className="hero-role">{typedRole}</span>
+            <span className="type-caret" aria-hidden="true">
+              |
+            </span>
+          </div>
+          <div className="hero-location">
+            <MapPin size={15} />
+            {data.location}
+          </div>
+          <p className="hero-description">{data.description[language]}</p>
+          <div className="hero-actions">
+            <a className="button-primary" href="#projects">
+              {t.viewProjects}
+              {/* <ArrowRight size={16} /> */}
+            </a>
+            <a className="button-secondary" href="#contact">
+              {t.contactMe}
+              {/* <ArrowUpRight size={16} /> */}
+            </a>
+          </div>
+          {/* <a
+            className="hero-social-link"
+            href={data.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Github size={17} />
+            {t.github}
+            <ArrowUpRight size={13} />
+          </a> */}
+        </Reveal>
+
+        <Reveal className="hero-visual" delay={140}>
+          <div className="hero-orbit hero-orbit-one" />
+          <div className="hero-orbit hero-orbit-two" />
+          <div className="hero-photo-wrap">
+            <ImageWithFallback
+              src={`/images/${data.imageName}`}
+              alt={t.profilePhoto}
+              className="hero-photo"
+              loading="eager"
+              fetchPriority="high"
+            />
+          </div>
+          <div className="floating-card floating-card-top">
+            <span className="floating-card-icon">
+              <span className="status-pulse" />
+            </span>
+            <span>
+              <strong>{t.floatingStackTitle}</strong>
+              <small>{t.floatingStackSubtitle}</small>
+            </span>
+          </div>
+          <div className="floating-card floating-card-bottom">
+            <span className="floating-code-icon">&lt;/&gt;</span>
+            <span>
+              <strong>{t.floatingBuildTitle}</strong>
+              <small>{t.floatingBuildSubtitle}</small>
+            </span>
+          </div>
+          <div className="hero-decoration-dot dot-one" />
+          <div className="hero-decoration-dot dot-two" />
+        </Reveal>
+      </div>
+      {/* <a className="scroll-cue" href="#about">
+        <span>{t.scroll}</span>
+        <ArrowDown size={14} />
+      </a> */}
+    </section>
+  );
+}

@@ -1,16 +1,47 @@
 <!doctype html>
 <html lang="en">
-
-<head>
-  <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portfolio Rafid Faiz Putra</title>
-</head>
-
-<body>
-  <div id="root"></div>
-  <script type="module" src="/src/main.jsx"></script>
-</body>
-
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f9fc" />
+    <meta
+      name="description"
+      content="Rafid Faiz Putra — Information Systems student focused on fullstack and backend development."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Rafid Faiz Putra — Web Developer" />
+    <meta
+      property="og:description"
+      content="Portfolio of Rafid Faiz Putra, a fullstack and backend developer."
+    />
+    <meta property="og:image" content="/images/MyFoto.png" />
+    <link rel="icon" href="/public/images/logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <title>Rafid Faiz Putra — Web Developer</title>
+    <script>
+      // Apply the saved theme before the app renders to avoid a light/dark flash.
+      (() => {
+        try {
+          const savedTheme = localStorage.getItem("rafid-theme");
+          const systemPrefersDark = window.matchMedia(
+            "(prefers-color-scheme: dark)",
+          ).matches;
+          const theme = savedTheme || (systemPrefersDark ? "dark" : "light");
+          document.documentElement.classList.toggle("dark", theme === "dark");
+          document.documentElement.dataset.theme = theme;
+        } catch (_) {
+          document.documentElement.dataset.theme = "light";
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>

@@ -1,0 +1,304 @@
+/* Hero */
+.hero-section {
+  position: relative;
+  display: flex;
+  min-height: 675px;
+  align-items: center;
+  padding: 76px 0 94px;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(340px, 0.88fr);
+  align-items: center;
+  gap: 54px;
+}
+.hero-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 620px;
+}
+.availability-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 28px;
+  padding: 9px 13px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+.availability-dot,
+.status-pulse {
+  position: relative;
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22c58b;
+}
+.availability-dot::after,
+.status-pulse::after {
+  position: absolute;
+  inset: -4px;
+  border: 1px solid #22c58b;
+  border-radius: 50%;
+  content: "";
+  opacity: 0.45;
+  animation: pulse-ring 2s ease-out infinite;
+}
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.55);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+.hero-eyebrow {
+  margin-bottom: 17px;
+  font-size: 9px;
+}
+.hero-greeting {
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-size: 19px;
+  font-weight: 500;
+}
+.hero-name {
+  margin: 0;
+  color: var(--ink-strong);
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(48px, 6.1vw, 75px);
+  font-weight: 800;
+  letter-spacing: -0.075em;
+  line-height: 1.03;
+}
+.hero-name span {
+  color: var(--accent);
+}
+.hero-role-line {
+  display: flex;
+  min-height: 42px;
+  align-items: center;
+  margin-top: 13px;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(20px, 2.35vw, 27px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+.hero-role {
+  color: var(--accent);
+}
+.type-caret {
+  margin-left: 3px;
+  color: var(--accent);
+  animation: caret-blink 1s steps(2, start) infinite;
+}
+@keyframes caret-blink {
+  to {
+    visibility: hidden;
+  }
+}
+.hero-location {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 11px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.hero-location svg {
+  color: var(--accent);
+}
+.hero-description {
+  max-width: 520px;
+  margin: 22px 0 25px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.85;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 11px;
+}
+.button-primary {
+  min-height: 48px;
+  padding: 0 20px;
+  background: var(--accent);
+  color: white;
+  box-shadow: 0 8px 20px rgba(52, 120, 246, 0.18);
+}
+.button-secondary {
+  min-height: 48px;
+  padding: 0 19px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+}
+.button-secondary:hover {
+  border-color: var(--accent);
+  color: var(--accent-strong);
+  transform: translateY(-2px);
+}
+.hero-social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 25px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  transition: color 0.2s ease;
+}
+.hero-social-link:hover {
+  color: var(--accent-strong);
+}
+.hero-visual {
+  position: relative;
+  display: flex;
+  min-height: 455px;
+  align-items: center;
+  justify-content: center;
+}
+.hero-photo-wrap {
+  position: relative;
+  z-index: 1;
+  width: min(340px, 78%);
+  aspect-ratio: 4 / 4.55;
+  overflow: hidden;
+  border-radius: 48% 48% 30px 30px;
+  border: 8px solid var(--surface);
+  background: linear-gradient(160deg, #eff6ff 0%, #dbeafe 55%, #bfdbfe 100%);
+  box-shadow: 0 28px 75px rgba(25, 56, 104, 0.16);
+  transform: rotate(2deg);
+}
+
+.hero-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Geser fokus lebih ke kanan gambar (95%) agar subjek terdorong ke tengah bingkai */
+  object-position: 95% 52%;
+  /* Dorong ke kiri lebih jauh (-18%) dan pertahankan posisi vertikal (3%) */
+  transform: scale(1.26) translate(-18%, 11%);
+  transform-origin: center center;
+  transition: transform 0.35s ease;
+  filter: contrast(1.03) saturate(1.05);
+}
+
+.hero-photo-wrap:hover .hero-photo {
+  transform: scale(1.28) translate(-18%, 3%);
+}
+
+.hero-orbit {
+  position: absolute;
+  border: 1px solid var(--accent-line);
+  border-radius: 50%;
+}
+.hero-orbit-one {
+  width: 410px;
+  height: 410px;
+}
+.hero-orbit-two {
+  width: 490px;
+  height: 490px;
+  border-style: dashed;
+  opacity: 0.65;
+}
+.floating-card {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 15px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.floating-card strong,
+.floating-card small {
+  display: block;
+}
+.floating-card strong {
+  color: var(--ink-strong);
+  font-size: 11px;
+}
+.floating-card small {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 9px;
+}
+.floating-card-top {
+  top: 70px;
+  right: -3px;
+}
+.floating-card-bottom {
+  bottom: 61px;
+  left: -10px;
+}
+.floating-card-icon {
+  display: grid;
+  width: 31px;
+  height: 31px;
+  place-items: center;
+  border-radius: 10px;
+  background: rgba(34, 197, 139, 0.12);
+}
+.floating-code-icon {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 800;
+}
+.hero-decoration-dot {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.dot-one {
+  top: 80px;
+  left: 35px;
+}
+.dot-two {
+  right: 27px;
+  bottom: 100px;
+  width: 6px;
+  height: 6px;
+  opacity: 0.55;
+}
+.scroll-cue {
+  position: absolute;
+  bottom: 31px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted-strong);
+  font-size: 10px;
+  font-weight: 600;
+  transform: translateX(-50%);
+}
+.scroll-cue svg {
+  color: var(--accent);
+  animation: bob 1.8s ease-in-out infinite;
+}
+@keyframes bob {
+  50% {
+    transform: translateY(4px);
+  }
+}
