@@ -452,7 +452,7 @@ export default function Projects() {
             {/* Large project image */}
             <div className="project-modal-image-wrap">
               <ImageWithFallback
-                src={`${import.meta.env.BASE_URL}images/${project.imageName}`}
+                src={`${import.meta.env.BASE_URL}images/${selectedProject.imageName}`}
                 alt={`${getLocalized(selectedProject.title, language)} preview`}
                 className="project-modal-image"
               />
