@@ -80,7 +80,7 @@ export default function Hero() {
           <div className="hero-orbit hero-orbit-two" />
           <div className="hero-photo-wrap">
             <ImageWithFallback
-              src={`/images/${data.imageName}`}
+              src={`${import.meta.env.BASE_URL}images/${data.imageName}`}
               alt={t.profilePhoto}
               className="hero-photo"
               loading="eager"
